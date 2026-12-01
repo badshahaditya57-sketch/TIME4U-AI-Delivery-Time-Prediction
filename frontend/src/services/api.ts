@@ -1,0 +1,12 @@
+import axios from 'axios';import type {Payload} from '../types';
+export const api=axios.create({baseURL:import.meta.env.VITE_API_URL||'http://127.0.0.1:8000',timeout:20000});
+export const getHealth=()=>api.get('/health/model');
+export const predict=(data:Payload)=>api.post('/predict',data);
+export const history=(params:Record<string,unknown>={})=>api.get('/predictions',{params});
+export const overview=(params:Record<string,unknown>={})=>api.get('/analytics/overview',{params});
+export const distributions=(params:Record<string,unknown>={})=>api.get('/analytics/distribution',{params});
+export const trends=(params:Record<string,unknown>={})=>api.get('/analytics/trends',{params});
+export const breakdowns=(params:Record<string,unknown>={})=>api.get('/analytics/breakdowns',{params});
+export const deletePrediction=(id:number)=>api.delete(`/predictions/${id}`);
+export const clearHistory=()=>api.delete('/predictions');
+export const csvUrl=(params:Record<string,unknown>={})=>`${api.defaults.baseURL}/export/csv?${new URLSearchParams(params as Record<string,string>).toString()}`;
