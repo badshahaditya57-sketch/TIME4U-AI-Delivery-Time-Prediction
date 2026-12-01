@@ -4,6 +4,8 @@
 
 TIME4U turns the supplied delivery-time prediction project into a local, single-user logistics intelligence workspace. It preserves the original XGBoost model and preprocessing artifacts, adds a FastAPI service and SQLite prediction history, and provides a responsive React dashboard.
 
+Web URL: https://time4u-frontend.onrender.com/
+
 > **Prediction integrity:** TIME4U displays model estimates only. The supplied project does not contain actual delivery outcomes or a reproducible evaluation dataset. No accuracy, MAE, RMSE, on-time delivery rate, or causal claims are made.
 
 ## Features
